@@ -1,0 +1,27 @@
+Program:
+package Selenium;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FrameHandle {
+
+	public static void main(String[] args) {
+
+		WebDriver driver = new ChromeDriver();
+
+		driver.get("https://www.tutorialspoint.com/selenium/practice/frames.php");
+		driver.manage().window().maximize();
+
+		WebElement frame =
+		driver.findElement(By.xpath("//iframe[@src='new-tab-sample.php']"));
+
+		driver.switchTo().frame(frame);
+
+		driver.findElement(By.linkText("Selenium Tutorial")).click();
+	}
+}
+
+Output:
